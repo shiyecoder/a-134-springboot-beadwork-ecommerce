@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shizhuji.mapper.DashboardMapper">
+
+    <!-- 获取总销售额 -->
+    <select id="getTotalSales" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(pay_amount), 0) FROM orders WHERE status IN (1, 2, 3)
+    </select>
+
+    <!-- 获取总订单数 -->
+    <select id="getTotalOrders" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM orders
+    </select>
+
+    <!-- 获取总用户数 -->
+    <select id="getTotalUsers" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM sys_user
+    </select>
+
+    <!-- 获取总商品数 -->
+    <select id="getTotalProducts" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM product WHERE status = 1
+    </select>
+
+    <!-- 获取每日销售额 -->
+    <select id="getDailySales" resultType="java.util.HashMap">
+        SELECT DATE(create_time) AS date, COALESCE(SUM(pay_amount), 0) AS amount
+        FROM orders
+        WHERE status IN (1, 2, 3)
+          AND create_time >= DATE_SUB(NOW(), INTERVAL #{days} DAY)
+        GROUP BY DATE(create_time)
+        ORDER BY date ASC
+    </select>
+
+    <!-- 获取分类销售额 -->
+    <select id="getSalesByCategory" resultType="java.util.HashMap">
+        SELECT pc.name AS name, COALESCE(SUM(oi.total_price), 0) AS amount
+        FROM order_item oi
+        JOIN product p ON oi.product_id = p.id
+        JOIN product_category pc ON p.category_id = pc.id
+        JOIN orders o ON oi.order_id = o.id
+        WHERE o.status IN (1, 2, 3)
+        GROUP BY pc.name
+        ORDER BY amount DESC
+    </select>
+
+    <!-- 获取各状态订单数量 -->
+    <select id="getOrderStatusCount" resultType="java.util.HashMap">
+        SELECT status, COUNT(*) AS count FROM orders GROUP BY status
+    </select>
+
+    <!-- 获取每日新增用户数 -->
+    <select id="getDailyNewUsers" resultType="java.util.HashMap">
+        SELECT DATE(create_time) AS date, COUNT(*) AS count
+        FROM sys_user
+        WHERE create_time >= DATE_SUB(NOW(), INTERVAL #{days} DAY)
+        GROUP BY DATE(create_time)
+        ORDER BY date ASC
+    </select>
+
+    <!-- 获取用户角色分布 -->
+    <select id="getUserRoleStats" resultType="java.util.HashMap">
+        SELECT role AS name, COUNT(*) AS value
+        FROM sys_user
+        GROUP BY role
+    </select>
+
+    <!-- 获取商品库存分布 -->
+    <select id="getProductStockStats" resultType="java.util.HashMap">
+        SELECT
+            CASE
+                WHEN status != 1 THEN '已下架'
+                WHEN stock = 0 THEN '无库存'
+                WHEN stock &lt;= 10 THEN '库存紧张'
+                ELSE '库存充足'
+            END AS name,
+            COUNT(*) AS value
+        FROM product
+        GROUP BY
+            CASE
+                WHEN status != 1 THEN '已下架'
+                WHEN stock = 0 THEN '无库存'
+                WHEN stock &lt;= 10 THEN '库存紧张'
+                ELSE '库存充足'
+            END
+    </select>
+
+</mapper>

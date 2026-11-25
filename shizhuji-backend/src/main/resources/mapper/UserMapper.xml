@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shizhuji.mapper.UserMapper">
+
+    <!-- 根据用户名查询 -->
+    <select id="findByUsername" resultType="com.shizhuji.entity.User">
+        SELECT * FROM sys_user WHERE username = #{username}
+    </select>
+
+    <!-- 新增用户 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_user (username, password, nickname, avatar, role, phone, email, status, points, create_time, update_time)
+        VALUES (#{username}, #{password}, #{nickname}, #{avatar}, #{role}, #{phone}, #{email}, #{status}, #{points}, NOW(), NOW())
+    </insert>
+
+    <!-- 更新用户 -->
+    <update id="updateById">
+        UPDATE sys_user
+        <set>
+            <if test="nickname != null">nickname = #{nickname},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="password != null">password = #{password},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="points != null">points = #{points},</if>
+            <if test="role != null">role = #{role},</if>
+            update_time = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID查询 -->
+    <select id="findById" resultType="com.shizhuji.entity.User">
+        SELECT * FROM sys_user WHERE id = #{id}
+    </select>
+
+    <!-- 查询用户列表 -->
+    <select id="findAll" resultType="com.shizhuji.entity.User">
+        SELECT * FROM sys_user
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (username LIKE CONCAT('%', #{keyword}, '%') OR nickname LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 统计用户总数 -->
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM sys_user
+    </select>
+
+    <!-- 按日期范围统计用户数 -->
+    <select id="countByDateRange" resultType="int">
+        SELECT COUNT(*) FROM sys_user
+        WHERE create_time BETWEEN #{startDate} AND #{endDate}
+    </select>
+
+</mapper>

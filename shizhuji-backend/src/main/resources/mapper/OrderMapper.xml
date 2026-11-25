@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shizhuji.mapper.OrderMapper">
+
+    <!-- 查询用户订单列表 -->
+    <select id="findByUserId" resultType="com.shizhuji.entity.Order">
+        SELECT * FROM orders WHERE user_id = #{userId}
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据ID查询订单 -->
+    <select id="findById" resultType="com.shizhuji.entity.Order">
+        SELECT * FROM orders WHERE id = #{id}
+    </select>
+
+    <!-- 管理端查询所有订单 -->
+    <select id="findAll" resultType="com.shizhuji.entity.Order">
+        SELECT * FROM orders
+        <where>
+            <if test="orderNo != null and orderNo != ''">
+                AND order_no LIKE CONCAT('%', #{orderNo}, '%')
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 新增订单 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO orders (order_no, user_id, total_amount, pay_amount, freight_amount, discount_amount,
+                           status, receiver_name, receiver_phone, receiver_address, remark, create_time, update_time)
+        VALUES (#{orderNo}, #{userId}, #{totalAmount}, #{payAmount}, #{freightAmount}, #{discountAmount},
+                #{status}, #{receiverName}, #{receiverPhone}, #{receiverAddress}, #{remark}, NOW(), NOW())
+    </insert>
+
+    <!-- 更新订单 -->
+    <update id="updateById">
+        UPDATE orders
+        <set>
+            <if test="status != null">status = #{status},</if>
+            <if test="payTime != null">pay_time = #{payTime},</if>
+            <if test="shipTime != null">ship_time = #{shipTime},</if>
+            <if test="receiveTime != null">receive_time = #{receiveTime},</if>
+            <if test="receiverName != null">receiver_name = #{receiverName},</if>
+            <if test="receiverPhone != null">receiver_phone = #{receiverPhone},</if>
+            <if test="receiverAddress != null">receiver_address = #{receiverAddress},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            update_time = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 统计订单总数 -->
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM orders
+    </select>
+
+    <!-- 按状态统计订单数 -->
+    <select id="countByStatus" resultType="int">
+        SELECT COUNT(*) FROM orders WHERE status = #{status}
+    </select>
+
+    <!-- 统计总销售额 -->
+    <select id="sumAmount" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(pay_amount), 0) FROM orders WHERE status IN (1, 2, 3)
+    </select>
+
+    <!-- 按日期范围统计销售额 -->
+    <select id="sumAmountByDateRange" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(pay_amount), 0) FROM orders
+        WHERE status IN (1, 2, 3)
+        AND create_time BETWEEN #{startDate} AND #{endDate}
+    </select>
+
+    <!-- 按日期范围统计订单数 -->
+    <select id="countByDateRange" resultType="int">
+        SELECT COUNT(*) FROM orders
+        WHERE create_time BETWEEN #{startDate} AND #{endDate}
+    </select>
+
+    <!-- 查询最近N条订单 -->
+    <select id="findRecentOrders" resultType="com.shizhuji.entity.Order">
+        SELECT * FROM orders ORDER BY create_time DESC LIMIT #{limit}
+    </select>
+
+</mapper>

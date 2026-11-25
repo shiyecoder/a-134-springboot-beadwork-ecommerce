@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shizhuji.mapper.FavoriteMapper">
+
+    <!-- 查询用户的收藏列表 -->
+    <select id="findByUserId" resultType="com.shizhuji.entity.UserFavorite">
+        SELECT * FROM user_favorite WHERE user_id = #{userId} ORDER BY create_time DESC
+    </select>
+
+    <!-- 新增收藏 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user_favorite (user_id, product_id, create_time)
+        VALUES (#{userId}, #{productId}, NOW())
+    </insert>
+
+    <!-- 删除收藏 -->
+    <delete id="deleteById">
+        DELETE FROM user_favorite WHERE id = #{id}
+    </delete>
+
+    <!-- 根据用户ID和商品ID删除 -->
+    <delete id="deleteByUserIdAndProductId">
+        DELETE FROM user_favorite WHERE user_id = #{userId} AND product_id = #{productId}
+    </delete>
+
+    <!-- 根据用户ID和商品ID查询 -->
+    <select id="findByUserIdAndProductId" resultType="com.shizhuji.entity.UserFavorite">
+        SELECT * FROM user_favorite WHERE user_id = #{userId} AND product_id = #{productId}
+    </select>
+
+    <!-- 统计商品被收藏数 -->
+    <select id="countByProductId" resultType="int">
+        SELECT COUNT(*) FROM user_favorite WHERE product_id = #{productId}
+    </select>
+
+</mapper>

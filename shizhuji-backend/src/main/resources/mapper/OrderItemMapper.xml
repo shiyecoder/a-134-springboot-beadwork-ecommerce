@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shizhuji.mapper.OrderItemMapper">
+
+    <!-- 根据订单ID查询订单项 -->
+    <select id="findByOrderId" resultType="com.shizhuji.entity.OrderItem">
+        SELECT * FROM order_item WHERE order_id = #{orderId}
+    </select>
+
+    <!-- 新增订单项 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO order_item (order_id, product_id, product_name, product_image, price, quantity, total_price)
+        VALUES (#{orderId}, #{productId}, #{productName}, #{productImage}, #{price}, #{quantity}, #{totalPrice})
+    </insert>
+
+    <!-- 批量新增订单项 -->
+    <insert id="batchInsert">
+        INSERT INTO order_item (order_id, product_id, product_name, product_image, price, quantity, total_price)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.orderId}, #{item.productId}, #{item.productName}, #{item.productImage},
+             #{item.price}, #{item.quantity}, #{item.totalPrice})
+        </foreach>
+    </insert>
+
+</mapper>

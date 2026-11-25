@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shizhuji.mapper.ProductImageMapper">
+
+    <!-- 根据商品ID查询图片 -->
+    <select id="findByProductId" resultType="com.shizhuji.entity.ProductImage">
+        SELECT * FROM product_image WHERE product_id = #{productId} ORDER BY sort_order ASC
+    </select>
+
+    <!-- 新增图片 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO product_image (product_id, image_url, sort_order)
+        VALUES (#{productId}, #{imageUrl}, #{sortOrder})
+    </insert>
+
+    <!-- 根据商品ID删除所有图片 -->
+    <delete id="deleteByProductId">
+        DELETE FROM product_image WHERE product_id = #{productId}
+    </delete>
+
+</mapper>

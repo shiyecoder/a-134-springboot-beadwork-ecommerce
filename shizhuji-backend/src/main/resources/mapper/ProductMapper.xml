@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shizhuji.mapper.ProductMapper">
+
+    <!-- 查询商品列表 -->
+    <select id="findAll" resultType="com.shizhuji.entity.Product">
+        SELECT p.*, pc.name AS category_name
+        FROM product p
+        LEFT JOIN product_category pc ON p.category_id = pc.id
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (p.name LIKE CONCAT('%', #{keyword}, '%') OR p.description LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="categoryId != null">
+                AND p.category_id = #{categoryId}
+            </if>
+            <if test="status != null">
+                AND p.status = #{status}
+            </if>
+        </where>
+        <choose>
+            <when test="orderBy == 'price_asc'">ORDER BY p.price ASC</when>
+            <when test="orderBy == 'price_desc'">ORDER BY p.price DESC</when>
+            <when test="orderBy == 'sales_desc'">ORDER BY p.sales DESC</when>
+            <when test="orderBy == 'newest'">ORDER BY p.create_time DESC</when>
+            <otherwise>ORDER BY p.create_time DESC</otherwise>
+        </choose>
+    </select>
+
+    <!-- 根据ID查询商品 -->
+    <select id="findById" resultType="com.shizhuji.entity.Product">
+        SELECT p.*, pc.name AS category_name
+        FROM product p
+        LEFT JOIN product_category pc ON p.category_id = pc.id
+        WHERE p.id = #{id}
+    </select>
+
+    <!-- 新增商品 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO product (category_id, name, description, price, original_price, stock, sales, status,
+                             brand, origin, material, specification, story, main_image, create_time, update_time)
+        VALUES (#{categoryId}, #{name}, #{description}, #{price}, #{originalPrice}, #{stock}, #{sales}, #{status},
+                #{brand}, #{origin}, #{material}, #{specification}, #{story}, #{mainImage}, NOW(), NOW())
+    </insert>
+
+    <!-- 更新商品 -->
+    <update id="updateById">
+        UPDATE product
+        <set>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="originalPrice != null">original_price = #{originalPrice},</if>
+            <if test="stock != null">stock = #{stock},</if>
+            <if test="sales != null">sales = #{sales},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="brand != null">brand = #{brand},</if>
+            <if test="origin != null">origin = #{origin},</if>
+            <if test="material != null">material = #{material},</if>
+            <if test="specification != null">specification = #{specification},</if>
+            <if test="story != null">story = #{story},</if>
+            <if test="mainImage != null">main_image = #{mainImage},</if>
+            update_time = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除商品 -->
+    <delete id="deleteById">
+        DELETE FROM product WHERE id = #{id}
+    </delete>
+
+    <!-- 统计商品总数 -->
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM product
+    </select>
+
+    <!-- 按分类统计商品数 -->
+    <select id="countByCategoryId" resultType="int">
+        SELECT COUNT(*) FROM product WHERE category_id = #{categoryId}
+    </select>
+
+    <!-- 查询销量排行 -->
+    <select id="findTopSales" resultType="com.shizhuji.entity.Product">
+        SELECT * FROM product WHERE status = 1 ORDER BY sales DESC LIMIT #{limit}
+    </select>
+
+</mapper>

@@ -1,0 +1,270 @@
+/**
+ * 全局样式文件
+ * 定义配色方案、Element Plus 主题覆盖和基础样式
+ *
+ * 配色方案（专业商务风格）：
+ * - 主色调：#1B4D6E（深海蓝）
+ * - 辅助色：#2C7A7B（青绿色）
+ * - 点缀色：#C6923F（古金色）
+ * - 背景色：#F5F7FA（浅灰蓝）
+ * - 文字色：#2D3748（深灰色）
+ */
+
+/* ==================== CSS 变量定义 ==================== */
+:root {
+  /* 主色系 */
+  --color-primary: #1B4D6E;
+  --color-primary-light: #2A6A8F;
+  --color-primary-lighter: #3A87B0;
+  --color-primary-dark: #133A54;
+
+  /* 辅助色 */
+  --color-secondary: #2C7A7B;
+  --color-secondary-light: #38A89D;
+
+  /* 点缀色（古金色，用于高亮、按钮等） */
+  --color-accent: #C6923F;
+  --color-accent-light: #D4A85C;
+  --color-accent-dark: #A87830;
+
+  /* 背景色 */
+  --color-bg: #F5F7FA;
+  --color-bg-white: #FFFFFF;
+  --color-bg-light: #EDF2F7;
+  --color-bg-dark: #E2E8F0;
+
+  /* 文字色 */
+  --color-text: #2D3748;
+  --color-text-light: #4A5568;
+  --color-text-lighter: #718096;
+  --color-text-muted: #A0AEC0;
+
+  /* 边框色 */
+  --color-border: #E2E8F0;
+  --color-border-light: #EDF2F7;
+
+  /* 状态色 */
+  --color-success: #38A169;
+  --color-warning: #D69E2E;
+  --color-danger: #E53E3E;
+  --color-info: #3182CE;
+
+  /* Element Plus 主题变量覆盖 */
+  --el-color-primary: #1B4D6E;
+  --el-color-primary-light-3: #3A7BA5;
+  --el-color-primary-light-5: #5A9DC5;
+  --el-color-primary-light-7: #8DBDD8;
+  --el-color-primary-light-8: #A8D0E5;
+  --el-color-primary-light-9: #D4E8F2;
+  --el-color-primary-dark-2: #133A54;
+
+  --el-color-success: #38A169;
+  --el-color-warning: #D69E2E;
+  --el-color-danger: #E53E3E;
+  --el-color-info: #718096;
+
+  --el-bg-color: #FFFFFF;
+  --el-bg-color-page: #F5F7FA;
+  --el-text-color-primary: #2D3748;
+  --el-text-color-regular: #4A5568;
+  --el-text-color-secondary: #718096;
+  --el-text-color-placeholder: #A0AEC0;
+
+  --el-border-color: #E2E8F0;
+  --el-border-color-light: #EDF2F7;
+
+  /* 字体 */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
+}
+
+/* ==================== 基础重置样式 ==================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: 14px;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ==================== 链接样式 ==================== */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-primary-light);
+}
+
+/* ==================== 图片样式 ==================== */
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+/* ==================== 列表样式 ==================== */
+ul,
+ol {
+  list-style: none;
+}
+
+/* ==================== 滚动条美化 ==================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-light);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-text-muted);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-lighter);
+}
+
+/* ==================== Element Plus 全局覆盖 ==================== */
+
+/* 按钮主色调 */
+.el-button--primary {
+  --el-button-bg-color: var(--color-primary);
+  --el-button-border-color: var(--color-primary);
+  --el-button-hover-bg-color: var(--color-primary-light);
+  --el-button-hover-border-color: var(--color-primary-light);
+  --el-button-active-bg-color: var(--color-primary-dark);
+  --el-button-active-border-color: var(--color-primary-dark);
+}
+
+/* 卡片样式 */
+.el-card {
+  border-radius: 8px;
+  border: 1px solid var(--color-border-light);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.3s ease;
+}
+
+.el-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 菜单激活色 */
+.el-menu-item.is-active {
+  color: var(--color-primary) !important;
+}
+
+/* 分页器主色调 */
+.el-pagination.is-background .el-pager li.is-active {
+  background-color: var(--color-primary) !important;
+}
+
+/* 标签页主色调 */
+.el-tabs__active-bar {
+  background-color: var(--color-primary) !important;
+}
+
+.el-tabs__item.is-active {
+  color: var(--color-primary) !important;
+}
+
+/* ==================== 通用辅助类 ==================== */
+
+/* 文字颜色 */
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-accent { color: var(--color-accent); }
+.text-muted { color: var(--color-text-muted); }
+.text-success { color: var(--color-success); }
+.text-warning { color: var(--color-warning); }
+.text-danger { color: var(--color-danger); }
+
+/* 背景色 */
+.bg-primary { background-color: var(--color-primary); }
+.bg-accent { background-color: var(--color-accent); }
+.bg-white { background-color: var(--color-bg-white); }
+.bg-light { background-color: var(--color-bg-light); }
+
+/* 间距 */
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.mb-10 { margin-bottom: 10px; }
+.mb-20 { margin-bottom: 20px; }
+.ml-10 { margin-left: 10px; }
+.mr-10 { margin-right: 10px; }
+.p-10 { padding: 10px; }
+.p-20 { padding: 20px; }
+
+/* 文字对齐 */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-left { text-align: left; }
+
+/* Flex 布局 */
+.flex { display: flex; }
+.flex-center { display: flex; justify-content: center; align-items: center; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-1 { flex: 1; }
+
+/* 页面容器 */
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* 页面标题 */
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--color-primary);
+}
+
+/* 价格样式 */
+.price {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.price-large {
+  color: var(--color-danger);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* 过渡动画 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}

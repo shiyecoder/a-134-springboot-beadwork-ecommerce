@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shizhuji.mapper.ReviewMapper">
+
+    <!-- 根据商品ID查询评价（关联用户信息） -->
+    <select id="findByProductId" resultType="com.shizhuji.entity.ProductReview">
+        SELECT r.*, u.nickname, u.avatar
+        FROM product_review r
+        LEFT JOIN sys_user u ON r.user_id = u.id
+        WHERE r.product_id = #{productId}
+        ORDER BY r.create_time DESC
+    </select>
+
+    <!-- 查询所有评价（管理端） -->
+    <select id="findAll" resultType="com.shizhuji.entity.ProductReview">
+        SELECT r.*, u.nickname, u.avatar
+        FROM product_review r
+        LEFT JOIN sys_user u ON r.user_id = u.id
+        <where>
+            <if test="productId != null">
+                AND r.product_id = #{productId}
+            </if>
+        </where>
+        ORDER BY r.create_time DESC
+    </select>
+
+    <!-- 根据ID查询 -->
+    <select id="findById" resultType="com.shizhuji.entity.ProductReview">
+        SELECT * FROM product_review WHERE id = #{id}
+    </select>
+
+    <!-- 新增评价 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO product_review (user_id, product_id, order_id, rating, content, images, create_time)
+        VALUES (#{userId}, #{productId}, #{orderId}, #{rating}, #{content}, #{images}, NOW())
+    </insert>
+
+    <!-- 删除评价 -->
+    <delete id="deleteById">
+        DELETE FROM product_review WHERE id = #{id}
+    </delete>
+
+    <!-- 统计评价总数 -->
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM product_review
+    </select>
+
+    <!-- 查询商品平均评分 -->
+    <select id="avgRatingByProductId" resultType="java.lang.Double">
+        SELECT AVG(rating) FROM product_review WHERE product_id = #{productId}
+    </select>
+
+    <!-- 统计指定用户在订单下的评价数 -->
+    <select id="countByOrderIdAndUserId" resultType="int">
+        SELECT COUNT(*)
+        FROM product_review
+        WHERE order_id = #{orderId} AND user_id = #{userId}
+    </select>
+
+</mapper>
